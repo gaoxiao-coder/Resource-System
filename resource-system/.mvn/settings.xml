@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+    <mirrors>
+        <mirror>
+            <id>aliyun-central</id>
+            <name>Aliyun Central Mirror</name>
+            <url>https://maven.aliyun.com/repository/central</url>
+            <mirrorOf>central</mirrorOf>
+        </mirror>
+        <mirror>
+            <id>spring-milestones</id>
+            <name>Spring Milestones</name>
+            <url>https://maven.aliyun.com/repository/spring-libs-release</url>
+            <mirrorOf>spring.milestones</mirrorOf>
+        </mirror>
+    </mirrors>
+    <profiles>
+        <profile>
+            <id>default-config</id>
+            <properties>
+                <repositories>
+                    <repository>
+                        <id>central</id>
+                        <url>https://maven.aliyun.com/repository/central</url>
+                    </repository>
+                </repositories>
+            </properties>
+        </profile>
+    </profiles>
+    <activeProfiles>
+        <activeProfile>default-config</activeProfile>
+    </activeProfiles>
+</settings>

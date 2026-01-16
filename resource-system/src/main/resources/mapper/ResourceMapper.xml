@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.resource.system.modules.resource.mapper.ResourceMapper">
+    <resultMap id="BaseResultMap" type="com.resource.system.modules.resource.entity.Resource" autoMapping="true">
+        <result column="metadata" property="metadata" typeHandler="com.resource.system.common.mybatis.MapTypeHandler"/>
+        <result column="tags" property="tags" typeHandler="com.resource.system.common.mybatis.StringListTypeHandler"/>
+    </resultMap>
+
+    <insert id="insertWithTypeHandler" parameterType="com.resource.system.modules.resource.entity.Resource" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO resource_base (resource_type, name, code, description, owner_id, status, visibility, metadata, tags, create_by, update_by, create_time, update_time, deleted)
+        VALUES (#{resourceType}, #{name}, #{code}, #{description}, #{ownerId}, #{status}, #{visibility},
+                #{metadata,typeHandler=com.resource.system.common.mybatis.MapTypeHandler},
+                #{tags,typeHandler=com.resource.system.common.mybatis.StringListTypeHandler},
+                #{createBy}, #{updateBy}, #{createTime}, #{updateTime}, 0)
+    </insert>
+
+    <update id="updateByIdWithTypeHandler" parameterType="com.resource.system.modules.resource.entity.Resource">
+        UPDATE resource_base
+        SET resource_type = #{resourceType},
+            name = #{name},
+            code = #{code},
+            description = #{description},
+            owner_id = #{ownerId},
+            status = #{status},
+            visibility = #{visibility},
+            metadata = #{metadata,typeHandler=com.resource.system.common.mybatis.MapTypeHandler},
+            tags = #{tags,typeHandler=com.resource.system.common.mybatis.StringListTypeHandler},
+            update_by = #{updateBy},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+</mapper>
