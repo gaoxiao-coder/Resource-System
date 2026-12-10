@@ -50,3 +50,7 @@ Thumbs.db
 temp/
 tmp/
 $MAVEN_REPO_LOCAL/
+
+# 独立仓库，勿再纳入本仓库
+my-notes/
+
